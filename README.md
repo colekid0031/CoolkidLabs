@@ -1,2 +1,0 @@
-# CoolkidLabs
-The Cool ToolHub

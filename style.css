@@ -1,0 +1,164 @@
+:root{
+    /* Dark theme */
+    --darkThemeColor:black;
+    --backgroundThemeDark:  linear-gradient(to top,#434343,#525252,#000000) ;
+    --textColorThemeDark: #949494 ;
+    --textGlowThemeDark:  #c2baba 4px 3px 5px   ;
+    --borderThemeDark:  #000c17 2px solid ;
+    --borderBackgroundThemeDark: linear-gradient(to top left,#191919, #2f2f30, #464646, #191919 );
+    --baceColorThemeDark: #929292 ;
+    --bace1ColorThemeDark: #2f2f30;
+    --bace2ColorThemeDark: #353544;
+    --gradientFillThemeDark:linear-gradient(to left,#3e4050,#3b737e,#22ce89,#02edfe) ;
+
+    --darkThemeRefreshBorder: #63676c 1.5px solid  ;
+    --darkThemeRefreshColor: #212238;
+
+    /* Light theme */
+    --lightThemeColor:white;
+    --backgroundThemeLight:  linear-gradient(#bcbcbc,#e7e7e7,#fffdfd) ;
+    --textColorThemeLight: #2f2e2e ;
+    --textGlowThemeLight:  #252525 2px 2px 2px   ;
+    --borderThemeLight:  #5cca9b 2px solid ;
+    --baceColorTheme: #97c9d4 ;
+    --bace1ColorThemeLight: #7671d4;
+    --lightLogo: #2e1c77;
+
+
+}
+
+/* DARK THEME */
+body {
+    --currentBackground: var(--backgroundThemeDark);
+    --currentText: var(--textColorThemeDark);
+    --currentGlow: var(--textGlowThemeDark);
+    --currentBorder: var(--borderThemeDark);
+    --currentBorderBackground: var(--borderBackgroundThemeDark);
+    --currentGradient: var(--gradientFillThemeDark);
+    --currentButtonBackground: var(--darkThemeColor);
+}
+
+/* LIGHT THEME */
+body.lightMode {
+    --currentBackground: var(--backgroundThemeLight);
+    --currentTextLogo: var(--lightLogo);
+    --currentText: var(--textColorThemeLight);
+    --currentGlow: var(--textGlowThemeLight);
+    --currentBorder: var(--borderThemeLight);
+    --currentBorderBackground: var(--backgroundThemeLight);
+    --currentGradient: linear-gradient(to right, #7671d4,#00da5b, #97c9d4);
+    --currentButtonBackground: var(--lightThemeColor);
+}
+
+body{
+    height:100vh;
+    background-image: var(--currentBackground);
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+}
+
+
+
+
+/* Top Row Controls */
+.header{
+    text-align: center;
+    width: clamp(300px, 500vw, 100vw); 
+    height: 35px;
+    display: flex; justify-content: space-around; align-items: center;
+    border: var(--currentBorder);
+    background-image: var(--currentBorderBackground);
+    transition: 1000ms ease;
+}
+#RefreshPage{
+    border: var(--currentBorder);
+    padding: 5px;
+    border-radius: 8px;
+    background-color: var(--currentButtonBackground);
+    color: var(--currentText);
+    transition: 500ms ease;
+  
+}
+
+#RefreshPage:hover{
+    border: var(--currentBorder);
+    padding: 6px;
+    border-radius: 7px;
+    background-color: var(--currentButtonBackground);
+    color: var(--currentText);
+    box-shadow: var(--currentText) 4px 2px 10px 0px;
+  
+}
+#Logo{
+    color: var(--currentTextLogo);
+     transition: 1000ms ease;
+
+}
+#logo{
+    color: #00abf5;
+}
+#darkAndLight{
+    padding: 4px 11px;
+    border-radius: 4px;
+    border: none;
+    background-color: var(--currentButtonBackground);
+    color: var(--currentText);
+    transition: 200ms ease;
+}
+#darkAndLight:hover{
+    padding: 6px 14px;
+}
+.descriptionContainer{
+    text-align: center;
+    margin-top: 5%;
+    width: clamp(280px, 80vw, 900px);
+    height: 120px;
+    display: flex; justify-content: space-around; align-items: center;
+    border: var(--currentBorder);
+    background-image: var(--currentBorderBackground);
+    box-shadow: var(--currentGlow);
+    color: var(--currentText);
+     font-size: clamp(1.5rem, 3vw, 2.0rem);
+      transition: 1000ms ease;
+
+}
+.barContainer{
+    width: 100%; height: 25px;
+    margin: auto;
+    display: flex; align-items: center; justify-content: center;
+}
+.Bar{
+    width: 80%;
+    height: 29px;
+    text-align: center;
+    border: var(--currentBorder);
+    border-radius: 100px 20px 100px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: var(--currentGradient);
+    font-weight: bold;
+    align-self: center;
+    transition: 1000ms ease;
+}
+
+.footers{
+    height: 100px;
+    max-height: 100px;
+    width: 90%;
+    background-image: var(--currentBorderBackground);
+    outline: var(--currentBorder);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    transition: 1000ms ease;
+}
+.footers > a{
+    color: var(--currentText);
+    transition: 500ms ease;
+}
+.footers > a:hover{
+    color: #00abf5;
+    padding: 10px;
+    border-radius: 6px;
+    outline: #2e1c77 2px solid;
+}
