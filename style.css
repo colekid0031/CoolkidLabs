@@ -67,6 +67,7 @@ body.lightMode {
 }
 
 body{
+    text-decoration: none; color: inherit;
     min-height: 100vh;
     background-image: var(--currentBackground);
     display: flex; flex-direction: column; justify-content: center; align-items: center;
@@ -169,7 +170,6 @@ body{
     width: auto; min-width: 80%; 
   height: auto; min-height: 200px;
   flex: 1 0 auto; 
-  outline: red solid 2px;
   display: flex; flex-direction: row;
   justify-content: space-evenly;
   align-items: center;
