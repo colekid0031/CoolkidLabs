@@ -1,3 +1,10 @@
+*,*::after,::before{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
 :root{
     /* Dark theme */
     --darkThemeColor:black;
@@ -13,6 +20,8 @@
 
     --darkThemeRefreshBorder: #63676c 1.5px solid  ;
     --darkThemeRefreshColor: #212238;
+    --darkThemeCardGlow: #040273 ;
+    --darkThemeCardGlowExpanded: red ;
 
     /* Light theme */
     --lightThemeColor:white;
@@ -23,6 +32,8 @@
     --baceColorTheme: #97c9d4 ;
     --bace1ColorThemeLight: #7671d4;
     --lightLogo: #2e1c77;
+    --lightThemeCardGlow:#55ffe6 ;
+    --lightThemeCardGlowExpanded: black ;
 
 
 }
@@ -36,6 +47,8 @@ body {
     --currentBorderBackground: var(--borderBackgroundThemeDark);
     --currentGradient: var(--gradientFillThemeDark);
     --currentButtonBackground: var(--darkThemeColor);
+    --currentThemeCardGlow: var(--darkThemeCardGlow) ;
+    --currentexpandedCardGlow: var(--darkThemeCardGlowExpanded);    
 }
 
 /* LIGHT THEME */
@@ -48,10 +61,13 @@ body.lightMode {
     --currentBorderBackground: var(--backgroundThemeLight);
     --currentGradient: linear-gradient(to right, #7671d4,#00da5b, #97c9d4);
     --currentButtonBackground: var(--lightThemeColor);
+    --currentThemeCardGlow: var(--lightThemeCardGlow) ;
+    --currentexpandedCardGlow: var(--lightThemeCardGlowExpanded);    
+
 }
 
 body{
-    height:100vh;
+    min-height: 100vh;
     background-image: var(--currentBackground);
     display: flex; flex-direction: column; justify-content: center; align-items: center;
 }
@@ -141,7 +157,96 @@ body{
     transition: 1000ms ease;
 
 }
+/* tool Cards container */
+.CardGroups{
+    display: flex; align-items: center; justify-content: space-evenly;
+    width: 99%;
+}
+/* Tool cards */
+.toolsContainer {
+  margin: auto;
+  margin-bottom: 15px;
+    width: auto; min-width: 80%; 
+  height: auto; min-height: 200px;
+  flex: 1 0 auto; 
+  outline: red solid 2px;
+  display: flex; flex-direction: row;
+  justify-content: space-evenly;
+  align-items: center;
+  gap: 20px;
+}
 
+.toolsContainer .card {
+  width: 160px;
+  height: 80px;
+  position: relative;
+  box-shadow: 0px 0px 12px 2px var(--currentThemeCardGlow);
+  border-radius: 12px; /* Added 'px' unit */
+  overflow: hidden; /* Keeps image and text inside rounded corners */
+  cursor: pointer;
+  transition: all 0.7s ease; /* Smooth expansion animation */
+}
+
+/* Expand the card when hovered */
+.toolsContainer .card:hover {
+  width: 240px;
+  height: 150px;
+box-shadow: 0px 0px 22px 0.3px var(--currentexpandedCardGlow);
+
+}
+
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; 
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  transition: transform 0.7s ease, filter 0.7s ease;
+}
+
+.card:hover img {
+  transform: scale(1.1);
+  filter: brightness(30%);
+}
+
+
+.card .info {
+  position: relative;
+  z-index: 2; /* move text above the image */
+  color: white;
+  padding: 15px;
+  height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(15px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Reveal info on hover */
+.card:hover .info {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.card .info p {
+  font-size: 12px;
+  margin: 8px 0;
+}
+
+.card .info button {
+  align-self: flex-start;
+  padding: 5px 10px;
+  border: none;
+  border-radius: 6px;
+  background-color: red;
+  color: white;
+  cursor: pointer;
+}
 .footers{
     height: 100px;
     max-height: 100px;
@@ -152,6 +257,7 @@ body{
     justify-content: space-around;
     align-items: center;
     transition: 1000ms ease;
+    flex-shrink: 0; 
 }
 .footers > a{
     color: var(--currentText);
