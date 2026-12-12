@@ -105,12 +105,13 @@ body{
     box-shadow: var(--currentText) 4px 2px 10px 0px;
   
 }
-#Logo{
+.Logo{
+    /* font-family: Satoshi ; */
     color: var(--currentTextLogo);
      transition: 1000ms ease;
 
 }
-#logo{
+.logo{
     color: #00abf5;
 }
 #darkAndLight{
