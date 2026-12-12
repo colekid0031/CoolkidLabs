@@ -1,44 +1,69 @@
-*,*::after,::before{
+
+*, *::after, *::before {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+/* Fonts */
 
-:root{
+@font-face {
+    font-family: 'LogoLabs';
+    src: url('./fonts/Calcio-Italiano-Free-Personal-Use-3.woff2') format('woff2');
+    font-weight: 1000;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'LogoCool';
+    src: url('./fonts/Calcio-Italiano-Free-Personal-Use-2.woff2') format('woff2');
+    font-weight: 1000;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'MainTxt';
+    src: url('./fonts/SpaceGrotesk-Regular.woff2') format('woff2');
+    font-weight: 1000;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
     /* Dark theme */
-    --darkThemeColor:black;
-    --backgroundThemeDark:  linear-gradient(to top,#434343,#525252,#000000) ;
-    --textColorThemeDark: #949494 ;
-    --textGlowThemeDark:  #c2baba 4px 3px 5px   ;
-    --borderThemeDark:  #000c17 2px solid ;
-    --borderBackgroundThemeDark: linear-gradient(to top left,#191919, #2f2f30, #464646, #191919 );
-    --baceColorThemeDark: #929292 ;
+    --darkThemeColor: black;
+    --backgroundThemeDark: linear-gradient(to top, #434343, #525252, #000000);
+    --textColorThemeDark: #949494;
+    --textGlowThemeDark: #c2baba 4px 3px 5px;
+    --borderThemeDark: #000c17 2px solid;
+    --borderBackgroundThemeDark: linear-gradient(to top left, #191919, #2f2f30, #464646, #191919);
+    --baceColorThemeDark: #929292;
     --bace1ColorThemeDark: #2f2f30;
     --bace2ColorThemeDark: #353544;
-    --gradientFillThemeDark:linear-gradient(to left,#3e4050,#3b737e,#22ce89,#02edfe) ;
+    --gradientFillThemeDark: linear-gradient(to left, #3e4050, #3b737e, #22ce89, #02edfe);
 
-    --darkThemeRefreshBorder: #63676c 1.5px solid  ;
+    --darkThemeRefreshBorder: #63676c 1.5px solid;
     --darkThemeRefreshColor: #212238;
-    --darkThemeCardGlow: #040273 ;
-    --darkThemeCardGlowExpanded: red ;
+    --darkThemeCardGlow: #040273;
+    --darkThemeCardGlowExpanded: red;
 
     /* Light theme */
-    --lightThemeColor:white;
-    --backgroundThemeLight:  linear-gradient(#bcbcbc,#e7e7e7,#fffdfd) ;
-    --textColorThemeLight: #2f2e2e ;
-    --textGlowThemeLight:  #252525 2px 2px 2px   ;
-    --borderThemeLight:  #5cca9b 2px solid ;
-    --baceColorTheme: #97c9d4 ;
+    --lightThemeColor: white;
+    --backgroundThemeLight: linear-gradient(#bcbcbc, #e7e7e7, #fffdfd);
+    --textColorThemeLight: #2f2e2e;
+    --textGlowThemeLight: #252525 2px 2px 2px;
+    --borderThemeLight: #5cca9b 2px solid;
+    --baceColorTheme: #97c9d4;
     --bace1ColorThemeLight: #7671d4;
     --lightLogo: #2e1c77;
-    --lightThemeCardGlow:#55ffe6 ;
-    --lightThemeCardGlowExpanded: black ;
-
-
+    --lightThemeCardGlow: #55ffe6;
+    --lightThemeCardGlowExpanded: black;
 }
 
 /* DARK THEME */
+
 body {
     --currentBackground: var(--backgroundThemeDark);
     --currentText: var(--textColorThemeDark);
@@ -47,11 +72,12 @@ body {
     --currentBorderBackground: var(--borderBackgroundThemeDark);
     --currentGradient: var(--gradientFillThemeDark);
     --currentButtonBackground: var(--darkThemeColor);
-    --currentThemeCardGlow: var(--darkThemeCardGlow) ;
-    --currentexpandedCardGlow: var(--darkThemeCardGlowExpanded);    
+    --currentThemeCardGlow: var(--darkThemeCardGlow);
+    --currentexpandedCardGlow: var(--darkThemeCardGlowExpanded);
 }
 
 /* LIGHT THEME */
+
 body.lightMode {
     --currentBackground: var(--backgroundThemeLight);
     --currentTextLogo: var(--lightLogo);
@@ -59,214 +85,481 @@ body.lightMode {
     --currentGlow: var(--textGlowThemeLight);
     --currentBorder: var(--borderThemeLight);
     --currentBorderBackground: var(--backgroundThemeLight);
-    --currentGradient: linear-gradient(to right, #7671d4,#00da5b, #97c9d4);
+    --currentGradient: linear-gradient(to right, #7671d4, #00da5b, #97c9d4);
     --currentButtonBackground: var(--lightThemeColor);
-    --currentThemeCardGlow: var(--lightThemeCardGlow) ;
-    --currentexpandedCardGlow: var(--lightThemeCardGlowExpanded);    
-
+    --currentThemeCardGlow: var(--lightThemeCardGlow);
+    --currentexpandedCardGlow: var(--lightThemeCardGlowExpanded);
 }
 
-body{
-    text-decoration: none; color: inherit;
+/* GENERAL PAGE */
+
+html {
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    font-family: 'MainTxt';
+    text-decoration: none;
+    color: inherit;
     min-height: 100vh;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+
     background-image: var(--currentBackground);
-    display: flex; flex-direction: column; justify-content: center; align-items: center;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
+/* TOP HEADER */
 
-
-
-/* Top Row Controls */
-.header{
+.header {
     text-align: center;
-    width: clamp(300px, 500vw, 100vw); 
-    height: 35px;
-    display: flex; justify-content: space-around; align-items: center;
+    width: 100%;
+    max-width: 1400px;
+    min-height: 55px;
+    padding: 8px 15px;
+
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 10px;
+
     border: var(--currentBorder);
     background-image: var(--currentBorderBackground);
+
     transition: 1000ms ease;
 }
-#RefreshPage{
+
+#RefreshPage {
     border: var(--currentBorder);
     padding: 5px;
     border-radius: 8px;
     background-color: var(--currentButtonBackground);
     color: var(--currentText);
     transition: 500ms ease;
-  
+    text-decoration: none;
+    white-space: nowrap;
 }
 
-#RefreshPage:hover{
-    border: var(--currentBorder);
+#RefreshPage:hover {
     padding: 6px;
     border-radius: 7px;
-    background-color: var(--currentButtonBackground);
-    color: var(--currentText);
     box-shadow: var(--currentText) 4px 2px 10px 0px;
-  
 }
-.Logo{
-    /* font-family: Satoshi ; */
-    color: var(--currentTextLogo);
-     transition: 1000ms ease;
 
+.Logo {
+    font-size: clamp(1.1rem, 3vw, 1.5rem);
+    font-family: 'LogoCool';
+    color: var(--currentTextLogo);
+    transition: 1000ms ease;
 }
-.logo{
+
+.logo {
+    font-family: 'LogoLabs';
     color: #00abf5;
 }
-#darkAndLight{
+
+#darkAndLight {
     padding: 4px 11px;
     border-radius: 4px;
     border: none;
     background-color: var(--currentButtonBackground);
     color: var(--currentText);
     transition: 200ms ease;
+    cursor: pointer;
+    white-space: nowrap;
 }
-#darkAndLight:hover{
+
+#darkAndLight:hover {
     padding: 6px 14px;
 }
-.descriptionContainer{
+
+/* DESCRIPTION */
+
+.descriptionContainer {
     text-align: center;
-    margin-top: 5%;
-    width: clamp(280px, 80vw, 900px);
-    height: 120px;
-    display: flex; justify-content: space-around; align-items: center;
+    margin-top: clamp(20px, 5vw, 5%);
+    width: min(90%, 900px);
+    min-height: 120px;
+    height: auto;
+    padding: 20px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
     border: var(--currentBorder);
     background-image: var(--currentBorderBackground);
     box-shadow: var(--currentGlow);
     color: var(--currentText);
-     font-size: clamp(1.5rem, 3vw, 2.0rem);
-      transition: 1000ms ease;
 
+    font-size: clamp(1rem, 3vw, 2rem);
+    transition: 1000ms ease;
 }
-.barContainer{
-    width: 100%; height: 180px;
-    margin: auto;
-    display: flex; align-items: center; justify-content: center;
+
+/* OUR TOOLS BAR */
+
+.barContainer {
+    width: 100%;
+    min-height: 120px;
+    padding: 20px 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
-.Bar{
-    width: 80%;
-    height: 29px;
+
+.Bar {
+    width: min(80%, 1100px);
+    min-height: 35px;
+    padding: 5px;
+
     text-align: center;
     border: var(--currentBorder);
     border-radius: 100px 20px 100px 20px;
+
     display: flex;
     justify-content: center;
     align-items: center;
+
     background-image: var(--currentGradient);
     font-weight: bold;
-    align-self: center;
-    transition: 1000ms ease;
 
+    transition: 1000ms ease;
 }
-/* tool Cards container */
-.CardGroups{
-    display: flex; align-items: center; justify-content: space-evenly;
-    width: 99%;
+
+/* TOOL ROW GROUPS */
+
+.CardGroups {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    max-width: 1500px;
+    gap: 20px;
+    padding: 0 10px;
 }
-/* Tool cards */
+
+/* TOOL CARD ROW */
+
 .toolsContainer {
-  margin: auto;
-  margin-bottom: 15px;
-    width: auto; min-width: 80%; 
-  height: auto; min-height: 200px;
-  flex: 1 0 auto; 
-  display: flex; flex-direction: row;
-  justify-content: space-evenly;
-  align-items: center;
-  gap: 20px;
+    margin: auto;
+    margin-bottom: 15px;
+
+    width: 100%;
+    min-height: 150px;
+    height: auto;
+
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+
+    gap: clamp(10px, 2vw, 25px);
 }
+
+/* CARD LINKS */
+
+.toolsContainer > a {
+    flex: 0 1 160px;
+    min-width: 0;
+    text-decoration: none;
+    color: inherit;
+}
+
+/* TOOL CARDS */
 
 .toolsContainer .card {
-  width: 160px;
-  height: 80px;
-  position: relative;
-  box-shadow: 0px 0px 12px 2px var(--currentThemeCardGlow);
-  border-radius: 12px; /* Added 'px' unit */
-  overflow: hidden; /* Keeps image and text inside rounded corners */
-  cursor: pointer;
-  transition: all 0.7s ease; /* Smooth expansion animation */
+    width: 100%;
+    height: 100px;
+
+    position: relative;
+
+    box-shadow: 0px 0px 12px 2px var(--currentThemeCardGlow);
+    border-radius: 12px;
+
+    overflow: hidden;
+    cursor: pointer;
+
+    transition: all 0.7s ease;
 }
 
-/* Expand the card when hovered */
-.toolsContainer .card:hover {
-  width: 240px;
-  height: 150px;
-box-shadow: 0px 0px 22px 0.3px var(--currentexpandedCardGlow);
+/* DESKTOP CARD EXPANSION */
 
+@media (hover: hover) and (pointer: fine) {
+
+    .toolsContainer .card:hover {
+        height: 150px;
+        box-shadow: 0px 0px 22px 0.3px var(--currentexpandedCardGlow);
+    }
+
+    .card:hover img {
+        transform: scale(1.1);
+        filter: brightness(30%);
+    }
+
+    .card:hover .info {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
+
+/* CARD IMAGE */
 
 .card img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover; 
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 1;
-  transition: transform 0.7s ease, filter 0.7s ease;
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+
+    transition: transform 0.7s ease, filter 0.7s ease;
 }
 
-.card:hover img {
-  transform: scale(1.1);
-  filter: brightness(30%);
-}
-
+/* CARD INFORMATION */
 
 .card .info {
-  position: relative;
-  z-index: 2; /* move text above the image */
-  color: white;
-  padding: 15px;
-  height: 100%;
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  opacity: 0;
-  transform: translateY(15px);
-  transition: opacity 0.3s ease, transform 0.3s ease;
-}
+    position: relative;
+    z-index: 2;
 
-/* Reveal info on hover */
-.card:hover .info {
-  opacity: 1;
-  transform: translateY(0);
+    color: white;
+    padding: 12px;
+
+    height: 100%;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    opacity: 0;
+    transform: translateY(15px);
+
+    transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
 .card .info p {
-  font-size: 12px;
-  margin: 8px 0;
+    font-size: 12px;
+    margin: 8px 0;
 }
 
 .card .info button {
-  align-self: flex-start;
-  padding: 5px 10px;
-  border: none;
-  border-radius: 6px;
-  background-color: red;
-  color: white;
-  cursor: pointer;
+    align-self: flex-start;
+
+    padding: 5px 10px;
+    border: none;
+    border-radius: 6px;
+
+    background-color: red;
+    color: white;
+
+    cursor: pointer;
 }
-.footers{
-    height: 100px;
-    max-height: 100px;
+
+/* FOOTER */
+
+.footers {
+    min-height: 100px;
+    height: auto;
     width: 90%;
+
+    margin-top: 30px;
+    padding: 20px;
+
     background-image: var(--currentBorderBackground);
     outline: var(--currentBorder);
+
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-around;
     align-items: center;
+    gap: 15px;
+
     transition: 1000ms ease;
-    flex-shrink: 0; 
+    flex-shrink: 0;
 }
-.footers > a{
+
+.footers > a {
     color: var(--currentText);
     transition: 500ms ease;
+    text-align: center;
+    text-decoration: none;
 }
-.footers > a:hover{
+
+.footers > a:hover {
     color: #00abf5;
     padding: 10px;
     border-radius: 6px;
     outline: #2e1c77 2px solid;
+}
+
+/* =================================
+   MOBILE RESPONSIVENESS
+================================= */
+
+@media screen and (max-width: 700px) {
+
+    /* Header */
+
+    .header {
+        width: 100%;
+        min-height: 55px;
+        padding: 8px;
+        gap: 5px;
+    }
+
+    .Logo {
+        font-size: clamp(1rem, 4vw, 1.3rem);
+    }
+
+    /* Description */
+
+    .descriptionContainer {
+        width: 92%;
+        min-height: 100px;
+        padding: 15px;
+        font-size: clamp(1rem, 4vw, 1.4rem);
+    }
+
+    /* Tool row: horizontal swipe */
+
+    .toolsContainer {
+        width: 100%;
+
+        justify-content: flex-start;
+
+        overflow-x: auto;
+        overflow-y: hidden;
+
+        flex-wrap: nowrap;
+
+        padding: 15px 10px 25px;
+
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch;
+
+        scrollbar-width: thin;
+    }
+
+    .toolsContainer > a {
+        flex: 0 0 clamp(135px, 45vw, 180px);
+        scroll-snap-align: start;
+    }
+
+    .toolsContainer .card {
+        height: 110px;
+    }
+
+    /* Mobile information is always visible */
+
+    .card .info {
+        opacity: 1;
+        transform: none;
+
+        padding: 10px;
+
+        background: linear-gradient(
+            transparent,
+            rgba(0, 0, 0, 0.75)
+        );
+
+        justify-content: flex-end;
+    }
+
+    .card .info p {
+        display: none;
+    }
+
+    .card .info button {
+        font-size: 10px;
+        padding: 4px 8px;
+    }
+
+    /* Footer */
+
+    .footers {
+        width: 95%;
+        padding: 15px 8px;
+        gap: 15px;
+    }
+
+    .footers > a {
+        font-size: 12px;
+        flex: 1 1 40%;
+    }
+}
+
+/* VERY SMALL PHONES */
+
+@media screen and (max-width: 380px) {
+
+    .header {
+        padding: 6px 4px;
+    }
+
+    #RefreshPage {
+        font-size: 11px;
+        padding: 4px;
+    }
+
+    #darkAndLight {
+        font-size: 11px;
+        padding: 4px 7px;
+    }
+
+    .toolsContainer > a {
+        flex-basis: 130px;
+    }
+
+    .toolsContainer .card {
+        height: 100px;
+    }
+}
+
+/* TWO-CARD ROWS */
+
+.toolsContainer.twoCards {
+    justify-content: center;
+}
+
+.toolsContainer.twoCards > a {
+    flex: 0 1 200px;
+}
+
+/* THREE-CARD ROWS */
+
+.toolsContainer.threeCards {
+    justify-content: center;
+}
+
+/* Swipe only three-card rows on smaller screens */
+
+@media screen and (max-width: 700px) {
+
+    .toolsContainer.threeCards {
+        justify-content: flex-start;
+        overflow-x: auto;
+    }
+
+    .toolsContainer.twoCards {
+        justify-content: center;
+        overflow-x: hidden;
+    }
+
+    .toolsContainer.twoCards > a {
+        flex: 0 1 45%;
+    }
+
 }
