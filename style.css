@@ -250,19 +250,15 @@ body {
 /* TOOL CARD ROW */
 
 .toolsContainer {
-    margin: auto;
-    margin-bottom: 15px;
-
-    width: 100%;
-    min-height: 150px;
-    height: auto;
-
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;
-
-    gap: clamp(10px, 2vw, 25px);
+  margin: auto;
+  margin-bottom: 15px;
+  width: 100%;
+  height: clamp(150px, 25vh, 300px); 
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(10px, 2vw, 25px);
 }
 
 /* CARD LINKS */
@@ -296,7 +292,7 @@ body {
 @media (hover: hover) and (pointer: fine) {
 
     .toolsContainer .card:hover {
-        height: 150px;
+        height: 250px;
         box-shadow: 0px 0px 22px 0.3px var(--currentexpandedCardGlow);
     }
 
