@@ -36,14 +36,15 @@
     /* Dark theme */
     --darkThemeColor: black;
     --backgroundThemeDark: linear-gradient(to top, #434343, #525252, #000000);
+    --backgroundThemeDarkAlt: linear-gradient(to bottom, #5b5a5a, #3b3b3b, #1b1b1b);;
     --textColorThemeDark: #949494;
     --textGlowThemeDark: #c2baba 4px 3px 5px;
     --borderThemeDark: #000c17 2px solid;
     --borderBackgroundThemeDark: linear-gradient(to top left, #191919, #2f2f30, #464646, #191919);
     --baceColorThemeDark: #929292;
-    --bace1ColorThemeDark: #2f2f30;
+    --bace1ColorThemeDark: #1b1b1c;
     --bace2ColorThemeDark: #353544;
-    --gradientFillThemeDark: linear-gradient(to left, #3e4050, #3b737e, #22ce89, #02edfe);
+    --gradientHeaderThemeDark: linear-gradient(to left, #3e4050, #212d2f, #193436, #133d3f);
 
     --darkThemeRefreshBorder: #63676c 1.5px solid;
     --darkThemeRefreshColor: #212238;
@@ -53,14 +54,16 @@
     /* Light theme */
     --lightThemeColor: white;
     --backgroundThemeLight: linear-gradient(#bcbcbc, #e7e7e7, #fffdfd);
+    --backgroundThemeLightAlt: linear-gradient(to bottom, #e4e1e1, #bbbbbb, #666565);;
     --textColorThemeLight: #2f2e2e;
     --textGlowThemeLight: #252525 2px 2px 2px;
     --borderThemeLight: #5cca9b 2px solid;
     --baceColorTheme: #97c9d4;
-    --bace1ColorThemeLight: #7671d4;
+    --bace1ColorThemeLight: #9290bd;
     --lightLogo: #2e1c77;
     --lightThemeCardGlow: #55ffe6;
     --lightThemeCardGlowExpanded: black;
+    --gradientHeaderThemeLight: linear-gradient(to left, #a9adcb, #91c7a2, #8fb6b8, #7bbabd);
 
 
     /* font sizes */
@@ -71,7 +74,9 @@
 /* DARK THEME */
 
 body {
+    --currentMainColor:var(--bace1ColorThemeDark);
     --currentBackground: var(--backgroundThemeDark);
+    --currentBackgroundAlt: var(--backgroundThemeDarkAlt);
     --currentText: var(--textColorThemeDark);
     --currentGlow: var(--textGlowThemeDark);
     --currentBorder: var(--borderThemeDark);
@@ -80,12 +85,15 @@ body {
     --currentButtonBackground: var(--darkThemeColor);
     --currentThemeCardGlow: var(--darkThemeCardGlow);
     --currentexpandedCardGlow: var(--darkThemeCardGlowExpanded);
+    --currentMainGradient: var(--gradientHeaderThemeDark);
 }
 
 /* LIGHT THEME */
 
 body.lightMode {
+    --currentMainColor:var(--bace1ColorThemeLight);
     --currentBackground: var(--backgroundThemeLight);
+    --currentBackgroundAlt: var(--backgroundThemeLightAlt);
     --currentTextLogo: var(--lightLogo);
     --currentText: var(--textColorThemeLight);
     --currentGlow: var(--textGlowThemeLight);
@@ -95,6 +103,8 @@ body.lightMode {
     --currentButtonBackground: var(--lightThemeColor);
     --currentThemeCardGlow: var(--lightThemeCardGlow);
     --currentexpandedCardGlow: var(--lightThemeCardGlowExpanded);
+    --currentMainGradient: var(--gradientHeaderThemeLight);
+
 }
 
 html {
@@ -112,10 +122,12 @@ body {
     max-width: 100%;
     overflow-x: hidden;
 
-    /* background-image: var(--currentBackground); */
+    background-image: var(--currentBackground);
     display: flex;
     flex-direction: column;
     align-items: center;
+    transition: 500ms ease;
+
 }
 
 /* TOP HEADER */
@@ -153,12 +165,13 @@ body {
     padding: 6px;
     border-radius: 7px;
     box-shadow: var(--currentText) 4px 2px 10px 0px;
+
 }
 
 .Logo {
     font-family: 'LogoCool';
     color: var(--currentTextLogo);
-    /* transition: 1000ms ease; */
+    transition: 1000ms ease;
 }
 
 .logo {
@@ -185,4 +198,238 @@ body {
 
 #darkAndLight:hover {
     padding: 6px 14px;
+}
+
+.contentContainer {
+  min-width: 100%;
+  min-height: 100vh;
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: minmax(auto, 200px) minmax(500px,1fr ) 1fr minmax(auto, 200px);
+  grid-template-rows: auto 1fr 1fr auto;
+  grid-template-areas: 
+    'ad header header ads'
+    'ad main main ads'
+    'ad main main ads'
+    'footer footer footer footer';
+    gap: 12px;
+    transition: 400ms ease;
+
+}
+
+.contentContainer > header {
+  background-image: var(--currentMainGradient);
+  grid-area: header;
+  background-color: #14d82e;
+      transition: 400ms ease;
+
+
+}
+
+.contentContainer > .Ad {
+  background-image: var(--currentBackgroundAlt);
+  grid-area: ad;
+  background-color: #ecb3b3;
+transition: 400ms ease;
+
+
+}
+
+.contentContainer > main {
+  grid-area: main;
+  background-color: var(--baceColorThemeDark);
+  border-radius: 4px;
+  border: var(--bace1ColorThemeDark) 3px solid;
+transition: 400ms ease;
+
+
+}
+
+.contentContainer > .Ads {
+  background-image: var(--currentBackgroundAlt);
+  grid-area: ads;
+  background-color: #8d5858;
+transition: 400ms ease;
+
+}
+
+.contentContainer > .footers {
+  grid-area: footer;
+  background-color: #11cb96;
+transition: 400ms ease;
+
+
+}
+/* TABLETS AND SMALL LAPTOPS */
+/* Keep ONE advertisement */
+@media screen and (max-width: 1200px) {
+
+    .contentContainer {
+        width: 100%;
+        min-width: 0;
+
+        grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+        grid-template-rows: auto 1fr auto;
+
+        grid-template-areas:
+            "header header"
+            "ad main"
+            "footer footer";
+
+        gap: 12px;
+        padding: 10px;
+    }
+
+    /* Hide the right advertisement */
+    .contentContainer > .Ads {
+        display: none;
+    }
+
+    .contentContainer > .Ad {
+        display: block;
+        min-width: 0;
+    }
+
+    .contentContainer > main {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+
+/* SMALL TABLETS */
+/* Hide all advertisements */
+@media screen and (max-width: 799px) {
+
+    .contentContainer {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto 1fr auto;
+
+        grid-template-areas:
+            "header"
+            "main"
+            "footer";
+
+        gap: 10px;
+    }
+
+    .contentContainer > .Ad,
+    .contentContainer > .Ads {
+        display: none;
+    }
+
+}
+
+
+/* MOBILE PHONES */
+@media screen and (max-width: 600px) {
+
+    .header {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 12px 8px;
+        gap: 12px;
+    }
+
+    .header .Title {
+        font-size: 1.2rem;
+    }
+
+    #RefreshPage {
+        font-size: 0.85rem;
+    }
+
+    #darkAndLight {
+        position: static;
+        margin: 10px auto;
+        display: block;
+    }
+
+    .contentContainer {
+        margin-top: 10px;
+        padding: 6px;
+        gap: 8px;
+    }
+
+    .contentContainer > main {
+        padding: 8px;
+    }
+
+    .footers {
+        padding: 15px 8px;
+        gap: 12px;
+        justify-content: center;
+    }
+
+    .footers > a {
+        font-size: 0.85rem;
+    }
+
+}
+
+
+/* VERY SMALL PHONES */
+@media screen and (max-width: 350px) {
+
+    .header {
+        gap: 6px;
+        padding: 8px 4px;
+    }
+
+    .header .Title {
+        font-size: 1rem;
+    }
+
+    .contentContainer {
+        padding: 3px;
+        gap: 5px;
+    }
+
+    .contentContainer > main {
+        padding: 5px;
+    }
+
+    .footers {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+}
+
+/* FOOTER */
+
+/* FOOTER */
+
+.footers {
+    min-height: 130%;
+    height: max-content;
+    height: auto;
+    width: 100%;
+    padding: 20px;
+
+    background-image: var(--currentBorderBackground);
+    outline: var(--currentBorder);
+
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    align-items: center;
+    gap: 15px;
+
+    transition: 1000ms ease;
+    flex-shrink: 0;
+}
+
+.footers > a {
+    color: var(--currentText);
+    transition: 500ms ease;
+    text-align: center;
+    text-decoration: none;
+}
+
+.footers > a:hover {
+    color: #00abf5;
+    padding: 10px;
+    border-radius: 6px;
+    outline: #2e1c77 2px solid;
 }
