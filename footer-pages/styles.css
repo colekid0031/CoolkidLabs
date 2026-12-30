@@ -1,0 +1,651 @@
+
+*, *::after, *::before {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Fonts */
+
+@font-face {
+    font-family: 'LogoLabs';
+    src: url('/fonts/Calcio-Italiano-Free-Personal-Use-3.woff2') format('woff2');
+    font-weight: 1000;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'LogoCool';
+    src: url('/fonts/Calcio-Italiano-Free-Personal-Use-2.woff2') format('woff2');
+    font-weight: 1000;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'MainTxt';
+    src: url('/fonts//Roboto-VariableFont_wdth\,wght.woff2') format('woff2');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+
+:root {
+    /* Dark theme */
+    --darkThemeColor: black;
+    --backgroundThemeDark: linear-gradient(to top, #434343, #525252, #000000);
+    --backgroundThemeDarkAlt: linear-gradient(to bottom, #5b5a5a, #3b3b3b, #1b1b1b);;
+    --textColorThemeDark: #949494;
+    --textGlowThemeDark: #c1c1c1 5px 4px 12px;
+    --borderThemeDark: #000c17 2px solid;
+    --borderBackgroundThemeDark: linear-gradient(to top left, #191919, #2f2f30, #464646, #191919);
+    --baceColorThemeDark: #929292;
+    --bace1ColorThemeDark: #3a3a3b;
+    --bace2ColorThemeDark: #353544;
+    --gradientHeaderThemeDark: linear-gradient(to left, #3e4050, #212d2f, #193436, #133d3f);
+
+    --darkThemeRefreshBorder: #63676c 1.5px solid;
+    --darkThemeRefreshColor: #212238;
+    --darkThemeMainContent: #929292;
+    --darkThemeCardGlowExpanded: red;
+
+    /* Light theme */
+    --lightThemeColor: white;
+    --backgroundThemeLight: linear-gradient(#bcbcbc, #e7e7e7, #fffdfd);
+    --backgroundThemeLightAlt: linear-gradient(to bottom, #e4e1e1, #bbbbbb, #666565);;
+    --textColorThemeLight: #2f2e2e;
+    --textGlowThemeLight: #252525  3px 6px 15px;
+    --borderThemeLight: #5cca9b 2px solid;
+    --baceColorTheme: #97c9d4;
+    --bace1ColorThemeLight: #dfdfdf;
+    --lightLogo: #2e1c77;
+    --lightThemeMainContent: #242323;
+    --lightThemeCardGlowExpanded: black;
+    --gradientHeaderThemeLight: linear-gradient(to left, #a9adcb, #91c7a2, #8fb6b8, #7bbabd);
+
+
+    /* font sizes */
+
+    /* Fluid typography: scales with the available CSS viewport,
+       while keeping sensible minimum and maximum sizes. */
+    --header: clamp(0.72rem, calc(0.5rem + 0.65vw), 1rem);
+    --logoSize: clamp(1.05rem, 4.5vw, 2.1rem);
+    --mainTxt: clamp(0.9rem, calc(0.5rem + 1.8vw), 1.5rem);
+}
+
+/* DARK THEME */
+
+body {
+    --currentMainColor:var(--bace1ColorThemeDark);
+    --currentBackground: var(--backgroundThemeDark);
+    --currentBackgroundAlt: var(--backgroundThemeDarkAlt);
+    --currentText: var(--textColorThemeDark);
+    --currentGlow: var(--textGlowThemeDark);
+    --currentBorder: var(--borderThemeDark);
+    --currentBorderBackground: var(--borderBackgroundThemeDark);
+    --currentGradient: var(--gradientFillThemeDark);
+    --currentButtonBackground: var(--darkThemeColor);
+    --currentThemeCardGlow: var(--darkThemeMainContent);
+    --currentexpandedCardGlow: var(--darkThemeCardGlowExpanded);
+    --currentMainGradient: var(--gradientHeaderThemeDark);
+}
+
+/* LIGHT THEME */
+
+body.lightMode {
+    --currentMainColor:var(--bace1ColorThemeLight);
+    --currentBackground: var(--backgroundThemeLight);
+    --currentBackgroundAlt: var(--backgroundThemeLightAlt);
+    --currentTextLogo: var(--lightLogo);
+    --currentText: var(--textColorThemeLight);
+    --currentGlow: var(--textGlowThemeLight);
+    --currentBorder: var(--borderThemeLight);
+    --currentBorderBackground: var(--backgroundThemeLight);
+    --currentGradient: linear-gradient(to right, #7671d4, #00da5b, #97c9d4);
+    --currentButtonBackground: var(--lightThemeColor);
+    --currentThemeCardGlow: var(--lightThemeMainContent);
+    --currentexpandedCardGlow: var(--lightThemeCardGlowExpanded);
+    --currentMainGradient: var(--gradientHeaderThemeLight);
+
+}
+
+html {
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    font-family: 'MainTxt';
+    text-decoration: none;
+    color: inherit;
+    min-height: 120vh;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+
+    background-image: var(--currentBackground);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: 500ms ease;
+
+}
+
+/* TOP HEADER */
+
+.header {
+    text-align: center;
+    width: 100%;
+    max-width: 1400px;
+    min-height: 55px;
+    padding: 8px 15px;
+
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 10px;
+
+    border: var(--currentBorder);
+    background-image: var(--currentBorderBackground);
+
+    transition: 1000ms ease;
+}
+
+#RefreshPage {
+    border: var(--currentBorder);
+    padding: 5px;
+    border-radius: 8px;
+    background-color: var(--currentButtonBackground);
+    color: var(--currentText);
+    transition: 500ms ease;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+#RefreshPage:hover {
+    padding: 6px;
+    border-radius: 7px;
+    box-shadow: var(--currentText) 4px 2px 10px 0px;
+
+}
+
+.Logo {
+    font-family: 'LogoCool';
+    color: var(--currentTextLogo);
+    font-size: var(--logoSize);
+    transition: 1000ms ease;
+}
+
+.logo {
+    font-family: 'LogoLabs';
+    color: #00abf5;
+    font-size: var(--logoSize);
+}
+
+.Title{
+    font-family: 'Maintxt';
+}
+#darkAndLight {
+    
+    border-radius: 4px;
+    border: none;
+    background-color: var(--currentButtonBackground);
+    color: var(--currentText);
+    box-shadow: var(--currentGlow);
+    transition: 400ms ease;
+    cursor: pointer;
+    white-space: nowrap;
+    padding: 9px 20px;
+    position: sticky;
+    top: 20px;
+    align-self: flex-end;
+    margin-right: 25px;
+    z-index: 1000;
+}
+
+#darkAndLight:hover {
+    padding: 12px 25px;
+}
+
+.contentContainer {
+  width: 100%;
+  max-width: 1400px;
+  min-height: 100vh;
+  flex: 1;
+  margin-top: 20px;
+  margin-bottom: 20px;
+
+  display: grid;
+  grid-template-columns: minmax(120px, 200px) minmax(0, 1fr) minmax(120px, 200px);
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas: 
+    'ad header ads'
+    'ad main ads'
+    'footer footer footer';
+  gap: 12px;
+  padding: 0 10px;
+  transition: 400ms ease;
+}
+
+.contentContainer > header {
+    text-align: center;
+  background-image: var(--currentMainGradient);
+  grid-area: header;
+  background-color: #14d82e;
+      transition: 400ms ease;
+    font-size: var(--header);
+
+
+}
+
+.contentContainer > .Ad {
+  background-image: var(--currentBackgroundAlt);
+  grid-area: ad;
+  background-color: #ecb3b3;
+transition: 400ms ease;
+  font-size: calc(var(--mainTxt) - 0.25rem);
+
+
+}
+
+.contentContainer > main {
+  grid-area: main;
+    min-width: 0;
+  background-color: var(--currentThemeCardGlow);
+  font-size: var(--mainTxt);
+  font-weight: bold;
+  color: var(--currentMainColor);
+  border-radius: 4px;
+  border: var(--bace1ColorThemeDark) 3px solid;
+transition: 400ms ease;
+
+
+}
+
+.contentContainer > .Ads {
+  background-image: var(--currentBackgroundAlt);
+  grid-area: ads;
+font-size: calc(var(--mainTxt) - 0.25rem);
+
+  background-color: #8d5858;
+transition: 400ms ease;
+
+}
+
+.contentContainer > .footers {
+  grid-area: footer;
+  background-color: #11cb96;
+transition: 400ms ease;
+  font-size: calc(var(--mainTxt) - 0.75rem);
+
+}
+
+.copyrightContainer{
+
+    margin-bottom: 5px;
+    text-align: center;
+    width: 100vw;
+    height: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.copyright{
+    color: var(--currentText);
+    font-size: 0.75rem;
+    transition: 300mms ease;
+}/* HORIZONTAL TABLETS (LANDSCAPE UP TO 1024px) */
+/* Retain BOTH ads when horizontal */
+/* =========================================
+   TABLETS IN LANDSCAPE
+   KEEP BOTH ADS VISIBLE
+========================================= */
+
+@media screen and (min-width: 700px) and (max-width: 1024px) and (orientation: landscape) {
+
+    .contentContainer {
+        grid-template-columns:
+            minmax(110px, 145px)
+            minmax(0, 1fr)
+            minmax(110px, 145px);
+
+        gap: 10px;
+        padding: 8px;
+    }
+
+    .contentContainer > .Ad,
+    .contentContainer > .Ads {
+        display: block;
+    }
+
+}
+
+
+/* =========================================
+   TABLETS IN PORTRAIT
+   HIDE THE RIGHT AD, KEEP THE LEFT AD
+========================================= */
+
+@media screen and (min-width: 601px) and (max-width: 1024px) and (orientation: portrait),
+       screen and (min-width: 601px) and (max-width: 699px) {
+
+    .contentContainer {
+        grid-template-columns:
+            minmax(110px, 150px)
+            minmax(0, 1fr);
+
+        grid-template-areas:
+            "header header"
+            "ad main"
+            "footer footer";
+
+        gap: 10px;
+        padding: 10px;
+    }
+
+    /* Hide the right advertisement */
+    .contentContainer > .Ads {
+        display: none;
+    }
+
+    /* Keep the left advertisement */
+    .contentContainer > .Ad {
+        display: block;
+    }
+
+}
+
+
+/* =========================================
+   SMALL SCREENS
+   HIDE BOTH ADS AND EXPAND MAIN CONTENT
+========================================= */
+
+@media screen and (max-width: 600px) {
+
+    .contentContainer {
+        grid-template-columns: minmax(0, 1fr);
+
+        grid-template-areas:
+            "header"
+            "main"
+            "footer";
+
+        gap: 10px;
+        padding: 6px;
+    }
+
+    .contentContainer > .Ad,
+    .contentContainer > .Ads {
+        display: none;
+    }
+
+}
+/* MOBILE PHONES */
+@media screen and (max-width: 600px) {
+
+    .header {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 12px 8px;
+        gap: 12px;
+    }
+
+    .header .Title {
+        font-size: 1.2rem;
+    }
+
+    #RefreshPage {
+        font-size: 0.85rem;
+    }
+
+    #darkAndLight {
+        position: sticky;
+        top: 12px;
+
+        align-self: flex-end;
+        margin: 10px 16px 0 auto;
+
+        display: block;
+        z-index: 1000;
+    }
+
+    .contentContainer {
+        margin-top: 10px;
+        padding: 6px;
+        gap: 8px;
+    }
+
+    .contentContainer > main {
+        padding: 8px;
+    }
+
+    .footers {
+            
+        gap: 12px;
+        justify-content: center;
+    }
+
+    .footers > a {
+        font-size: 0.85rem;
+    }
+
+}
+
+
+/* VERY SMALL PHONES */
+@media screen and (max-width: 350px) {
+
+    .header {
+        gap: 6px;
+        padding: 8px 4px;
+    }
+
+    .header .Title {
+        font-size: 1rem;
+    }
+
+    .contentContainer {
+        padding: 3px;
+        gap: 5px;
+    }
+
+    .contentContainer > main {
+        padding: 5px;
+    }
+
+    .footers {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+}
+
+/* =========================================
+   DESKTOP SCREENS: 1025px–1199px
+   FORCE BOTH ADS TO REMAIN VISIBLE
+========================================= */
+
+@media screen and (min-width: 1025px) and (max-width: 1199px) {
+
+    .contentContainer {
+        grid-template-columns:
+            minmax(120px, 200px)
+            minmax(0, 1fr)
+            minmax(120px, 200px);
+
+        grid-template-areas:
+            "ad header ads"
+            "ad main ads"
+            "footer footer footer";
+    }
+
+    .contentContainer > aside.Ads {
+        display: block !important;
+        visibility: visible !important;
+        grid-area: ads;
+    }
+
+    .contentContainer > aside.Ad {
+        display: block !important;
+        grid-area: ad;
+    }
+
+}
+
+/* LARGE DESKTOP SCREENS */
+@media screen and (min-width: 1411px) {
+
+    .header,
+    .contentContainer {
+        max-width: none;
+    }
+    .contentContainer{
+     grid-template-columns:
+        minmax(200px, 1fr)
+        minmax(0, 1400px)
+        minmax(200px, 1fr);
+    }
+
+}
+
+/* FOOTER */
+
+/* FOOTER */
+
+.footers {
+    height: max-content;
+    height: auto;
+    width: 100%;
+    padding: 25px;
+
+    background-image: var(--currentBorderBackground);
+    outline: var(--currentBorder);
+
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    align-items: center;
+    gap: 15px;
+
+    transition: 1000ms ease;
+    flex-shrink: 0;
+}
+
+.footers > a {
+    color: var(--currentText);
+    transition: 500ms ease;
+    text-align: center;
+    text-decoration: none;
+}
+
+.footers > a:hover {
+    color: #00abf5;
+    padding: 10px;
+    border-radius: 6px;
+    outline: #2e1c77 2px solid;
+}
+
+/* =========================================
+   RESPONSIVE TYPOGRAPHY
+   Fluid sizes adapt as the CSS viewport changes,
+   including when browser zoom changes the layout width.
+========================================= */
+
+/* Apply the fluid typography tokens to common page elements. */
+.contentContainer > main {
+    font-size: var(--mainTxt);
+    line-height: 1.45;
+}
+
+.contentContainer > .Ad,
+.contentContainer > .Ads {
+    font-size: clamp(0.8rem, calc(var(--mainTxt) - 0.25rem), 1.2rem);
+    line-height: 1.4;
+}
+
+.contentContainer > .footers {
+    /* Avoid the old calc(var(--mainTxt) - 0.75rem) becoming tiny on phones. */
+    font-size: clamp(0.75rem, calc(0.6rem + 0.6vw), 1rem);
+    line-height: 1.4;
+}
+
+.contentContainer > .footers > a {
+    font-size: inherit;
+    line-height: inherit;
+}
+
+#RefreshPage,
+#darkAndLight {
+    font-size: clamp(0.75rem, calc(0.65rem + 0.35vw), 0.95rem);
+}
+
+.copyright {
+    font-size: clamp(0.65rem, calc(0.6rem + 0.25vw), 0.8rem);
+    line-height: 1.35;
+}
+
+/* Phones and narrow viewports, including many zoomed-in layouts. */
+@media screen and (max-width: 600px) {
+
+    :root {
+        --header: clamp(0.7rem, calc(0.55rem + 0.45vw), 0.85rem);
+        --logoSize: clamp(1.05rem, 4.5vw, 1.65rem);
+        --mainTxt: clamp(0.9rem, calc(0.5rem + 1.8vw), 1.2rem);
+    }
+
+    .header .Title {
+        font-size: clamp(0.95rem, calc(0.75rem + 1.1vw), 1.25rem);
+        line-height: 1.2;
+    }
+
+    .contentContainer > header h1 {
+        font-size: clamp(1rem, calc(0.8rem + 1.4vw), 1.45rem);
+        line-height: 1.2;
+    }
+
+    .contentContainer > main {
+        font-size: var(--mainTxt);
+        line-height: 1.45;
+    }
+
+    .contentContainer > .footers {
+        font-size: clamp(0.75rem, calc(0.6rem + 0.6vw), 0.9rem);
+    }
+
+    .contentContainer > .footers > a {
+        font-size: inherit;
+    }
+
+    #RefreshPage,
+    #darkAndLight {
+        font-size: clamp(0.75rem, calc(0.65rem + 0.35vw), 0.9rem);
+    }
+}
+
+/* Extra-small phones. Keep text readable without letting headings dominate. */
+@media screen and (max-width: 350px) {
+
+    :root {
+        --header: clamp(0.68rem, calc(0.5rem + 0.5vw), 0.78rem);
+        --logoSize: clamp(1rem, 4.5vw, 1.15rem);
+        --mainTxt: clamp(0.88rem, calc(0.48rem + 1.8vw), 0.92rem);
+    }
+
+    .header .Title {
+        font-size: clamp(0.9rem, calc(0.7rem + 1vw), 1rem);
+        line-height: 1.15;
+    }
+
+    .contentContainer > header h1 {
+        font-size: clamp(0.95rem, calc(0.75rem + 1vw), 1.1rem);
+        line-height: 1.15;
+    }
+
+    .contentContainer > main {
+        font-size: var(--mainTxt);
+    }
+}
