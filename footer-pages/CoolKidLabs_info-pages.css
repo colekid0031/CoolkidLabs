@@ -218,6 +218,10 @@ body.lightMode .page-card {
 .page-callout p {
     margin: 0;
 }
+.page-callout a {
+    color: #00abf5;
+    margin: 0;
+}
 
 .page-actions {
     display: flex;
