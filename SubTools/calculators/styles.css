@@ -121,6 +121,7 @@ body {
     width: 100%;
     max-width: 100%;
     overflow-x: hidden;
+    overflow-y: hidden;
 
     background-image: var(--currentBackground);
     display: flex;
@@ -203,7 +204,9 @@ body {
 .contentContainer {
   min-width: 100%;
   min-height: 100vh;
+  flex: 1;
   margin-top: 20px;
+  margin-bottom: 20px;
   display: grid;
   grid-template-columns: minmax(auto, 200px) minmax(500px,1fr ) 1fr minmax(auto, 200px);
   grid-template-rows: auto 1fr 1fr auto;
@@ -257,8 +260,22 @@ transition: 400ms ease;
   grid-area: footer;
   background-color: #11cb96;
 transition: 400ms ease;
+}
 
+.copyrightContainer{
 
+    margin-bottom: 5px;
+    text-align: center;
+    width: 100vw;
+    height: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.copyright{
+    color: var(--currentText);
+    font-size: 0.75rem;
+    transition: 300mms ease;
 }
 /* TABLETS AND SMALL LAPTOPS */
 /* Keep ONE advertisement */
@@ -356,7 +373,7 @@ transition: 400ms ease;
     }
 
     .footers {
-        padding: 15px 8px;
+            
         gap: 12px;
         justify-content: center;
     }
@@ -401,11 +418,10 @@ transition: 400ms ease;
 /* FOOTER */
 
 .footers {
-    min-height: 130%;
     height: max-content;
     height: auto;
     width: 100%;
-    padding: 20px;
+    padding: 25px;
 
     background-image: var(--currentBorderBackground);
     outline: var(--currentBorder);

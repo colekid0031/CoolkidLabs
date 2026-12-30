@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Support the ongoing development of CoolKidLabs.">
+    <title>Donate | CoolKidLabs</title>
+    <link rel="stylesheet" href="/backupfiles/styles.css">
+    <link rel="stylesheet" href="/footer-pages/CoolKidLabs_info-pages.css">
+    <script src="/backupfiles/template/script.js" defer></script>
+    <script src="/backupfiles/template/pages.js" defer></script>
+</head>
+<body class="info-page-body">
+    <header class="header site-header">
+        <a class="site-brand" href="./index.html" aria-label="CoolKidLabs home">
+            <span class="Logo">Coolkid<span class="logo">labs</span></span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="./about.html">About</a>
+            <a href="./contact.html">Contact</a>
+            <a href="./donate.html" aria-current="page">Donate</a>
+        </nav>
+        <button id="darkAndLight" type="button" aria-label="Toggle light and dark theme">Dark</button>
+    </header>
+
+    <main class="page-main">
+        <section class="page-hero donate-hero">
+            <span class="page-kicker">Support independent building</span>
+            <h1 class="page-title">Help keep useful tools growing.</h1>
+            <p class="page-lead">A contribution can help with the practical work behind CoolKidLabs: hosting, testing, maintenance, and building new tools. Thank you for considering supporting the project.</p>
+        </section>
+
+        <section class="page-section page-grid" aria-label="How support helps">
+            <article class="page-card">
+                <h2>What support can help fund</h2>
+                <ul class="page-list">
+                    <li><strong>Hosting and infrastructure</strong> to keep the site available.</li>
+                    <li><strong>Development and testing</strong> across different devices and screen sizes.</li>
+                    <li><strong>New tools and improvements</strong> based on useful ideas and feedback.</li>
+                </ul>
+            </article>
+            <article class="page-card">
+                <h2>Trust and transparency</h2>
+                <p>This page currently provides a donation-selection preview only. No payment is taken and no card details should be entered here.</p>
+                <p>A secure payment provider and receipt process must be connected before donations can be accepted.</p>
+                <p>Read <a href="./terms-privacy.html#privacy">How We Handle Your Data</a> for the privacy information.</p>
+            </article>
+        </section>
+
+        <section class="donation-panel" aria-labelledby="donation-heading">
+            <span class="page-kicker">Choose your support</span>
+            <h2 id="donation-heading">Select an amount</h2>
+            <p class="form-note">Amounts are shown in Ghana cedis (GH₵). You can change these options to match the payment provider and currencies you decide to support.</p>
+
+            <div class="donation-tabs" role="group" aria-label="Donation frequency">
+                <button type="button" data-donation-frequency="one-time" aria-pressed="true">One-time</button>
+                <button type="button" data-donation-frequency="monthly" aria-pressed="false">Monthly</button>
+            </div>
+
+            <div class="donation-amounts" role="group" aria-label="Donation amount">
+                <button type="button" data-donation-amount="10" aria-pressed="false">GH₵10</button>
+                <button type="button" data-donation-amount="25" aria-pressed="true">GH₵25</button>
+                <button type="button" data-donation-amount="50" aria-pressed="false">GH₵50</button>
+                <button type="button" data-donation-amount="100" aria-pressed="false">GH₵100</button>
+            </div>
+
+            <div class="donation-custom-wrap">
+                <label for="custom-donation">Custom amount (GH₵)</label>
+                <input class="donation-custom-input" id="custom-donation" data-custom-donation type="number" min="1" step="0.01" inputmode="decimal" placeholder="Enter another amount">
+            </div>
+
+            <p class="donation-summary" data-donation-summary aria-live="polite">Selected support: GH₵25.00, one time.</p>
+            <button class="page-button" type="button" data-donation-checkout>Continue</button>
+            <p class="form-note" style="margin-top: 12px;">Checkout is not connected yet. Add your verified payment-provider checkout before publishing this page or inviting people to donate.</p>
+        </section>
+    </main>
+
+    <footer class="footers site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand"><strong>CoolKidLabs</strong><br>Useful tools, made with care.</div>
+            <nav class="footer-nav" aria-label="Footer navigation">
+                <a href="./about.html">About Us</a>
+                <a href="./donate.html">Donate</a>
+                <a href="./terms-privacy.html#terms">Terms of Service</a>
+                <a href="./terms-privacy.html#privacy">How We Handle Your Data</a>
+            </nav>
+            <p class="footer-copyright">© 2026 CoolKidLabs. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

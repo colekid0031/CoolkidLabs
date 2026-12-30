@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contact CoolKidLabs with questions, suggestions, or feedback.">
+    <title>Contact | CoolKidLabs</title>
+    <link rel="stylesheet" href="/backupfiles/styles.css">
+    <link rel="stylesheet" href="/footer-pages/CoolKidLabs_info-pages.css">
+    <script src="/backupfiles/template/script.js" defer></script>
+    <script src="/backupfiles/template/pages.js" defer></script>
+</head>
+<body class="info-page-body">
+    <header class="header site-header">
+        <a class="site-brand" href="./index.html" aria-label="CoolKidLabs home">
+            <span class="Logo">Coolkid<span class="logo">labs</span></span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="./about.html">About</a>
+            <a href="./contact.html" aria-current="page">Contact</a>
+            <a href="./donate.html">Donate</a>
+        </nav>
+        <button id="darkAndLight" type="button" aria-label="Toggle light and dark theme">Dark</button>
+    </header>
+
+    <main class="page-main">
+        <section class="page-hero">
+            <span class="page-kicker">Contact CoolKidLabs</span>
+            <h1 class="page-title">We'd like to hear from you.</h1>
+            <p class="page-lead">Found a problem, have an idea for a tool, or want to ask a question? Send a message. Helpful details make it easier to understand and respond to your request.</p>
+        </section>
+
+        <section class="page-section contact-layout">
+            <div class="page-card">
+                <h2>Send a message</h2>
+                <p class="form-note">This is a front-end form layout. It will not send or store messages until you connect it to a form service or your own backend.</p>
+                <form class="contact-form" data-contact-form>
+                    <div class="form-field">
+                        <label for="contact-name">Your name</label>
+                        <input id="contact-name" name="name" type="text" autocomplete="name" placeholder="How should we address you?" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="contact-email">Email address</label>
+                        <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="contact-topic">What is this about?</label>
+                        <select id="contact-topic" name="topic" required>
+                            <option value="" selected disabled>Choose a topic</option>
+                            <option value="question">General question</option>
+                            <option value="feedback">Feedback or suggestion</option>
+                            <option value="bug">Report a problem</option>
+                            <option value="privacy">Privacy or data request</option>
+                            <option value="other">Something else</option>
+                        </select>
+                    </div>
+                    <div class="form-field">
+                        <label for="contact-message">Message</label>
+                        <textarea id="contact-message" name="message" placeholder="Tell us how we can help..." required></textarea>
+                    </div>
+                    <button class="page-button" type="submit">Preview message submission</button>
+                    <p class="form-status" data-contact-status aria-live="polite"></p>
+                </form>
+            </div>
+
+            <aside class="page-card">
+                <span class="page-kicker">Other ways to reach us</span>
+                <h2>Contact details</h2>
+                <p><strong>Email:</strong> [Add your public contact email]</p>
+                <p><strong>Social or other channel:</strong> [Add a public link if available]</p>
+                <p>Response time: [Add a realistic response-time expectation before publishing.]</p>
+                <div class="page-callout">
+                    <p>For requests about personal information, read the <a href="./terms-privacy.html#privacy">Privacy Policy</a> and use the privacy contact address listed there.</p>
+                </div>
+                <div class="page-actions">
+                    <a class="page-button-secondary" href="./about.html#contact-details">About and contact information</a>
+                </div>
+            </aside>
+        </section>
+    </main>
+
+    <footer class="footers site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand"><strong>CoolKidLabs</strong><br>Useful tools, made with care.</div>
+            <nav class="footer-nav" aria-label="Footer navigation">
+                <a href="./about.html">About Us</a>
+                <a href="./donate.html">Donate</a>
+                <a href="./terms-privacy.html#terms">Terms of Service</a>
+                <a href="./terms-privacy.html#privacy">How We Handle Your Data</a>
+            </nav>
+            <p class="footer-copyright">© 2026 CoolKidLabs. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
