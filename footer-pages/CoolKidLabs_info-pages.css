@@ -531,7 +531,10 @@ body.lightMode .donation-panel {
     font-size: 0.75rem;
     opacity: 0.8;
 }
-
+.quote-name{
+    color: black;
+    font-weight: bold;
+}
 /* Small screens and zoomed-in layouts */
 @media screen and (max-width: 760px) {
     .site-header {
